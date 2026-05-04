@@ -55,8 +55,8 @@ export default function ProductsPage() {
   const [editingProduct, setEditingProduct] = useState<Product | null>(null);
   const [submitting, setSubmitting] = useState(false);
 
-  const form = useForm<ProductFormValues>({
-    resolver: zodResolver(productSchema),
+  const form = useForm<z.infer<typeof productSchema>>({
+    resolver: zodResolver(productSchema) as any,
     defaultValues: {
       name: "",
       description: "",
@@ -147,11 +147,11 @@ export default function ProductsPage() {
           setIsDialogOpen(open);
           if (!open) setEditingProduct(null);
         }}>
-          <DialogTrigger asChild>
+          <DialogTrigger render={
             <Button>
               <Plus className="mr-2 h-4 w-4" /> Add Product
             </Button>
-          </DialogTrigger>
+          } />
           <DialogContent className="sm:max-w-[425px]">
             <DialogHeader>
               <DialogTitle>{editingProduct ? "Edit Product" : "Add New Product"}</DialogTitle>
